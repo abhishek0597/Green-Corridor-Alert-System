@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Corridor Alert System</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
+
+</head>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <h1>🚑 Green Corridor</h1>
+        <p>Emergency Traffic Management System</p>
+
+        <form id="loginForm">
+
+            <label>Full Name</label>
+            <input type="text" id="loginName"
+            placeholder="Enter your name" required>
+
+            <label>Select Role</label>
+            <select id="loginRole">
+                <option value="admin">Admin</option>
+                <option value="ambulance">Ambulance Driver</option>
+                <option value="traffic">Traffic Police</option>
+                <option value="public">Public User</option>
+            </select>
+
+            <button type="submit">Login to Dashboard</button>
+
+        </form>
+
+        <p class="demo-text">
+            Educational Demo Login
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="hidden">
+
+    <header class="topbar">
+
+        <div class="brand">
+            🚑 GREEN <span>CORRIDOR</span>
+        </div>
+
+        <div class="top-right">
+            <span class="online">● DEMO ONLINE</span>
+            <span id="userDisplay">User</span>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </header>
+
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>MAIN MENU</h3>
+
+            <button onclick="showPage('dashboard')">
+                🏠 Dashboard
+            </button>
+
+            <button onclick="showPage('ambulance')">
+                🚑 Ambulance
+            </button>
+
+            <button onclick="showPage('tracking')">
+                📍 Live Tracking
+            </button>
+
+            <button onclick="showPage('traffic')">
+                🚦 Traffic Police
+            </button>
+
+            <button onclick="showPage('public')">
+                👥 Public Users
+            </button>
+
+            <button onclick="showPage('alerts')">
+                🔔 Notifications
+            </button>
+
+            <button onclick="showPage('history')">
+                📋 Emergency History
+            </button>
+
+        </aside>
+
+
+        <!-- CONTENT -->
+
+        <main class="main">
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="page">
+
+                <h1>Emergency Dashboard</h1>
+                <p class="subtitle">
+                    Green Corridor Management System
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h2 id="activeCount">0</h2>
+                        <p>Active Ambulances</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="trafficCount">8</h2>
+                        <p>Traffic Points</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="alertCount">0</h2>
+                        <p>Alerts Generated</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="userCount">450</h2>
+                        <p>Registered Users (Demo)</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>System Overview</h2>
+
+                    <div class="overview">
+                        <div>🚑 Ambulance Monitoring</div>
+                        <div>🚦 Traffic Alert Management</div>
+                        <div>📍 Location Tracking</div>
+                        <div>🔔 Emergency Notifications</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- AMBULANCE MODULE -->
+
+            <section id="ambulance" class="page hidden">
+
+                <h1>🚑 Ambulance Driver Panel</h1>
+
+                <div class="panel">
+
+                    <h2>Start New Emergency</h2>
+
+                    <label>Ambulance ID</label>
+                    <input id="ambulanceId" value="AMB-001">
+
+                    <label>Driver Name</label>
+                    <input id="driverName"
+                    placeholder="Enter driver name">
+
+                    <label>Starting Location</label>
+                    <input id="startLocation"
+                    placeholder="Enter starting location">
+
+                    <label>Hospital Destination</label>
+                    <input id="hospital"
+                    placeholder="Enter hospital name">
+
+                    <button class="danger-btn"
+                    onclick="startEmergency()">
+                        🚨 START EMERGENCY
+                    </button>
+
+                    <button class="secondary-btn"
+                    onclick="stopEmergency()">
+                        STOP EMERGENCY
+                    </button>
+
+                    <p id="emergencyStatus">
+                        Status: No active emergency
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRACKING MODULE -->
+
+            <section id="tracking" class="page hidden">
+
+                <h1>📍 Ambulance Live Tracking</h1>
+
+                <div class="panel">
+
+                    <h2>Emergency Map</h2>
+
+                    <div id="map"></div>
+
+                    <p class="subtitle">
+                        Select a point on the map to set a demo destination.
+                    </p>
+
+                    <button onclick="startSimulation()">
+                        ▶ Start Demo Movement
+                    </button>
+
+                    <button class="secondary-btn"
+                    onclick="stopSimulation()">
+                        Stop Movement
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRAFFIC POLICE MODULE -->
+
+            <section id="traffic" class="page hidden">
+
+                <h1>🚦 Traffic Police Panel</h1>
+
+                <div class="panel">
+
+                    <h2>Traffic Control Alerts</h2>
+
+                    <div id="trafficAlerts">
+                        No active traffic alerts.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PUBLIC MODULE -->
+
+            <section id="public" class="page hidden">
+
+                <h1>👥 Public User Panel</h1>
+
+                <div class="panel">
+
+                    <h2>Nearby Ambulance Alerts</h2>
+
+                    <div id="publicAlerts">
+                        No nearby ambulance alerts.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATION MODULE -->
+
+            <section id="alerts" class="page hidden">
+
+                <h1>🔔 Notification Center</h1>
+
+                <div class="panel">
+
+                    <div id="notificationList">
+                        No notifications available.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY MODULE -->
+
+            <section id="history" class="page hidden">
+
+                <h1>📋 Emergency History</h1>
+
+                <div class="panel">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Ambulance ID</th>
+                                    <th>Hospital</th>
+                                    <th>Status</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
+
