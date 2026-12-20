@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Corridor Alert System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    
+<div class="main-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+
+        <div class="brand">
+            <div class="logo">🚑</div>
+            <div>
+                <h1><span>Green</span> Corridor</h1>
+                <h2>Alert System</h2>
+                <p>Safe Route. Life Saved.</p>
+            </div>
+        </div>
+
+        <div class="ambulance-image">
+            <img src="./ambulance.png"
+     alt="Indian Emergency Ambulance">
+        </div>
+
+        <div class="features">
+            <div>⚡ Fast Response</div>
+            <div>🛡️ Smart Traffic Control</div>
+            <div>📍 Safe Journey</div>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+
+    <div class="right-section">
+
+        <div class="login-box">
+
+            <div class="login-heading">
+                <h1>🚑 Green Corridor</h1>
+                <h2>Alert System</h2>
+                <p>Login to Continue</p>
+            </div>
+
+            <div class="tabs">
+                <button id="loginTab" class="active">Login</button>
+                <button id="signupTab">Sign Up</button>
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <div class="input-box">
+                    <span>✉</span>
+                    <input type="email" id="loginEmail"
+                    placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box">
+                    <span>🔒</span>
+                    <input type="password" id="loginPassword"
+                    placeholder="Password" required>
+                    <span class="show" id="showPassword">Show</span>
+                </div>
+
+                <div class="options">
+                    <label>
+                        <input type="checkbox"> Remember Me
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="main-btn">Login</button>
+
+                <div class="or">OR</div>
+
+                <div class="social-buttons">
+                    <button type="button" id="googleBtn">
+                        Google Login
+                    </button>
+
+                    <button type="button" id="phoneBtn">
+                        Phone Login
+                    </button>
+                </div>
+
+                <p class="bottom-text">
+                    Don't have an account?
+                    <a href="#" id="openSignup">Sign Up</a>
+                </p>
+
+            </form>
+
+
+            <!-- SIGNUP FORM -->
+            <form id="signupForm" class="hidden">
+
+                <div class="input-box">
+                    <span>👤</span>
+                    <input type="text" id="signupName"
+                    placeholder="Full Name" required>
+                </div>
+
+                <div class="input-box">
+                    <span>✉</span>
+                    <input type="email" id="signupEmail"
+                    placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box">
+                    <span>🔒</span>
+                    <input type="password" id="signupPassword"
+                    placeholder="Create Password" required>
+                </div>
+
+                <button type="submit" class="main-btn">
+                    Create Account
+                </button>
+
+                <p class="bottom-text">
+                    Already have an account?
+                    <a href="#" id="openLogin">Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

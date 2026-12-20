@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Corridor Alert System</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Alert.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>Green Corridor</h2>
+      <p class="subtitle">Emergency Management</p>
+
+      <button onclick="showSection('dashboard')">Home</button>
+      <button onclick="showSection('request')">New Request</button>
+      <button onclick="showSection('tracking')">Live Tracking</button>
+      <button onclick="showSection('alerts')">Traffic Alerts</button>
+    </div>
+
+    <div class="main">
+      <section id="dashboard" class="page">
+        <div class="cards">
+          <div class="card">
+            <div class="icon">
+              <i class="fa-solid fa-list total-icon"></i>
+              <h3>Total Requests</h3>
+            </div>
+            <h2 id="totalRequests">0</h2>
+          </div>
+
+          <div class="card">
+            <div class="icon">
+              <i class="fa-solid fa-heart-pulse active-icon"></i>
+              <h3>Active Requests</h3>
+            </div>
+            <h2 id="activeRequests">0</h2>
+          </div>
+
+          <div class="card">
+            <div class="icon">
+              <i class="fas fa-exclamation-triangle traffic-alert"></i>
+              <h3>Traffic Alerts</h3>
+            </div>
+            <h2 id="totalAlerts">0</h2>
+          </div>
+        </div>
+        <div class="content-box">
+          <h2>🚑 Ambulance Route Overview</h2>
+          <div id="map" class="map"></div>
+        </div>
+        <div class="content-box">
+          <h2>Recent Emergency Requests</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Start</th>
+                <th>Destination</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody id="requestTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="request" class="page hidden">
+        <div class="content-box">
+          <h2>Create Emergency Request</h2>
+
+          <form id="requestForm">
+            <label>Starting Location</label>
+            <input
+              type="text"
+              id="start"
+              placeholder="Enter starting location"
+              required
+            />
+
+            <label>Destination</label>
+            <input
+              type="text"
+              id="destination"
+              placeholder="Enter hospital name"
+              required
+            />
+
+            <label>Emergency Priority</label>
+            <select id="priority">
+              <option>Critical</option>
+              <option>High</option>
+              <option>Normal</option>
+            </select>
+
+            <button type="submit" class="submit-btn">Create Request</button>
+          </form>
+        </div>
+      </section>
+      <section id="tracking" class="page hidden">
+        <div class="content-box">
+          <h2>Ambulance Tracking</h2>
+
+          <p>Ambulance Journey Progress</p>
+
+          <div class="progress-background">
+            <div id="progressBar"></div>
+          </div>
+
+          <h3 id="progressText">0% Completed</h3>
+
+          <button onclick="moveAmbulance()">Move Ambulance</button>
+        </div>
+      </section>
+      <section id="alerts" class="page hidden">
+        <div class="content-box">
+          <h2>Traffic Alerts</h2>
+          <ul id="alertList">
+            <li>No traffic alerts available.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="Alert.js"></script>
+  </body>
+</html>
